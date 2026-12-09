@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Forum Diskusi{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ url_for('forum.index') }}">Forum Diskusi</a>
+    <nav>
+      {% if current_user.is_authenticated %}
+        <span class="who">Halo, {{ current_user.username }}</span>
+        <a class="btn ghost" href="{{ url_for('auth.logout') }}">Logout</a>
+      {% else %}
+        <a class="btn ghost" href="{{ url_for('auth.login') }}">Masuk</a>
+        <a class="btn" href="{{ url_for('auth.register') }}">Daftar</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flashes">
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="container">UAP Cloud Computing &middot; Forum Diskusi Multi-Tema</div>
+</footer>
+</body>
+</html>

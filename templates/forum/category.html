@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} - Forum Diskusi{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ category.name }}</h1>
+    <p class="muted">{{ category.description }}</p>
+  </div>
+  {% if current_user.is_authenticated %}
+    <a class="btn" href="{{ url_for('forum.new_thread', slug=category.slug) }}">+ Thread Baru</a>
+  {% endif %}
+</div>
+{% if threads %}
+<ul class="thread-list">
+  {% for t in threads %}
+  <li>
+    <a class="thread-title" href="{{ url_for('forum.thread_detail', thread_id=t.id) }}">{{ t.title }}</a>
+    <div class="thread-meta">
+      oleh {{ t.posts[0].author.username }} &middot; {{ t.reply_count }} balasan &middot; {{ t.last_activity.strftime('%d %b %Y %H:%M') }}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+  <p class="muted">Belum ada thread. Jadilah yang pertama!</p>
+{% endif %}
+{% endblock %}

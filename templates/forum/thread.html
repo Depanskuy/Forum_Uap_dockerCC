@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ thread.title }} - Forum Diskusi{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('forum.category', slug=thread.category.slug) }}">&larr; {{ thread.category.name }}</a></p>
+<h1>{{ thread.title }}</h1>
+<div class="posts">
+  {% for p in thread.posts %}
+  <article class="post {% if p.is_op %}op{% endif %}">
+    <div class="post-head">
+      <strong>{{ p.author.username }}</strong>
+      {% if p.is_op %}<span class="tag">Pembuat thread</span>{% endif %}
+      <span class="muted">{{ p.created_at.strftime('%d %b %Y %H:%M') }}</span>
+    </div>
+    <div class="post-body">{{ p.content }}</div>
+    {% if p.attachments %}
+    <div class="attachments">
+      {% for a in p.attachments %}
+        {% if a.is_image %}
+          <a href="{{ url_for('forum.view_attachment', attachment_id=a.id) }}" target="_blank">
+            <img src="{{ url_for('forum.view_attachment', attachment_id=a.id) }}" alt="{{ a.original_name }}">
+          </a>
+        {% else %}
+          <a class="file" href="{{ url_for('forum.download', attachment_id=a.id) }}">&#128196; {{ a.original_name }} ({{ (a.size/1024)|round(1) }} KB)</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% if current_user.is_authenticated %}
+<form method="post" enctype="multipart/form-data" action="{{ url_for('forum.reply', thread_id=thread.id) }}" class="form reply-form">
+  <h2>Balas</h2>
+  <label>Pesan
+    <textarea name="content" rows="4" required></textarea>
+  </label>
+  <label>Lampiran (opsional)
+    <input type="file" name="attachment">
+  </label>
+  <button class="btn" type="submit">Kirim Balasan</button>
+</form>
+{% else %}
+<p class="muted"><a href="{{ url_for('auth.login') }}">Masuk</a> untuk membalas.</p>
+{% endif %}
+{% endblock %}

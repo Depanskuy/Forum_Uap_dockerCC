@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.log
+/forum.db
+/forum.db-journal
+/forum.db-wal
+/forum.db-shm

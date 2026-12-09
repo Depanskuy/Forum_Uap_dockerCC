@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Thread Baru - {{ category.name }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Thread Baru di {{ category.name }}</h1>
+  <form method="post" enctype="multipart/form-data" class="form">
+    <label>Judul
+      <input type="text" name="title" required minlength="3" maxlength="200">
+    </label>
+    <label>Isi
+      <textarea name="content" rows="8" required minlength="3"></textarea>
+    </label>
+    <label>Lampiran (opsional)
+      <input type="file" name="attachment">
+    </label>
+    <button class="btn" type="submit">Buat Thread</button>
+  </form>
+</div>
+{% endblock %}

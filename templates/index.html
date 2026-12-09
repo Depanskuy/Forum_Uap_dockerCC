@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Forum Diskusi Multi-Tema</h1>
+  <p>Berdiskusi, bertanya, dan berbagi berkas dalam satu tempat.</p>
+  <div class="stats">
+    <span><strong>{{ stats.threads }}</strong> thread</span>
+    <span><strong>{{ stats.posts }}</strong> postingan</span>
+    <span><strong>{{ stats.users }}</strong> pengguna</span>
+  </div>
+</section>
+<div class="grid">
+  {% for c in categories %}
+  <a class="card" href="{{ url_for('forum.category', slug=c.slug) }}">
+    <h2>{{ c.name }}</h2>
+    <p>{{ c.description }}</p>
+    <span class="muted">{{ c.threads|length }} thread</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

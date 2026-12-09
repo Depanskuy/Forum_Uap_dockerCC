@@ -1,0 +1,10 @@
+JADWAL KONSULTASI UAP
+======================
+Senin  : 10.00 - 12.00 (Budi)
+Rabu   : 13.00 - 15.00 (Sinta)
+Jumat  : 09.00 - 11.00 (Rudi)
+
+Pembagian:
+- Infrastruktur OpenStack : Rudi
+- Aplikasi Flask          : Budi
+- Dokumentasi & Laporan   : Sinta, Dewi

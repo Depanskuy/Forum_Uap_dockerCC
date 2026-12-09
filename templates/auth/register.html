@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Daftar - Forum Diskusi{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Daftar Akun</h1>
+  <form method="post" class="form">
+    <label>Username
+      <input type="text" name="username" required minlength="3" maxlength="64">
+    </label>
+    <label>Email
+      <input type="email" name="email" required maxlength="120">
+    </label>
+    <label>Password
+      <input type="password" name="password" required minlength="6">
+    </label>
+    <label>Konfirmasi Password
+      <input type="password" name="confirm" required minlength="6">
+    </label>
+    <button class="btn" type="submit">Daftar</button>
+  </form>
+  <p class="muted">Sudah punya akun? <a href="{{ url_for('auth.login') }}">Masuk</a>.</p>
+</div>
+{% endblock %}

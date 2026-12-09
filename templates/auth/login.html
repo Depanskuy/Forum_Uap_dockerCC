@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Masuk - Forum Diskusi{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Masuk</h1>
+  <form method="post" class="form">
+    <label>Username atau Email
+      <input type="text" name="identity" required autofocus>
+    </label>
+    <label>Password
+      <input type="password" name="password" required>
+    </label>
+    <label class="inline"><input type="checkbox" name="remember"> Ingat saya</label>
+    <button class="btn" type="submit">Masuk</button>
+  </form>
+  <p class="muted">Belum punya akun? <a href="{{ url_for('auth.register') }}">Daftar di sini</a>.</p>
+</div>
+{% endblock %}
