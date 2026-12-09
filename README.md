@@ -6,8 +6,6 @@ Praktikum Cloud Computing.
 
 ## Penyusun
 
-Project ini dikerjakan secara mandiri.
-
 | Nama | NPM |
 |------|-----|
 | Syalvan Deva Adinata | 2417052014 |
