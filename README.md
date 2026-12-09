@@ -4,15 +4,13 @@ Sistem informasi berbasis web **Forum Diskusi multi-tema** yang dikemas dan
 dijalankan menggunakan **Docker**. Project ini dibuat untuk memenuhi UAP
 Praktikum Cloud Computing.
 
-## Anggota Kelompok
+## Penyusun
 
-| No | Nama | NPM |
-|----|------|-----|
-| 1 | (isi nama) | (isi NPM) |
-| 2 | (isi nama) | (isi NPM) |
-| 3 | (isi nama) | (isi NPM) |
-| 4 | (isi nama) | (isi NPM) |
-| 5 | (isi nama) | (isi NPM) |
+Project ini dikerjakan secara mandiri.
+
+| Nama | NPM |
+|------|-----|
+| Syalvan Deva Adinata | 2417052014 |
 
 ## Gambaran Aplikasi
 
